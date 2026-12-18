@@ -6,7 +6,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => $__https, 'httponly' => true, 'samesite' => 'Strict']);
     session_start();
 }
-date_default_timezone_set('America/Chicago');
+date_default_timezone_set('America/Los_Angeles');
 const DATA_DIR = __DIR__ . '/../data';
 const UPLOAD_DIR = __DIR__ . '/../public/uploads';
 const IDLE_SECONDS = 3600;
@@ -62,15 +62,15 @@ function migrate(PDO $p): void {
 
 function defaults(): array {
     return [
-        'brand' => 'Amberline Electric', 'phone' => '(214) 555-0178', 'phone_raw' => '+12145550178', 'whatsapp' => '',
+        'brand' => 'Amberline Electric', 'phone' => '(702) 555-0178', 'phone_raw' => '+17025550178', 'whatsapp' => '',
         'email' => 'hello@example.com', 'notify_email' => '', 'hours' => 'Opening hours to be confirmed', 'hours_schema' => '',
-        'street' => '', 'city' => 'Dallas', 'state' => 'TX', 'postal' => '',
+        'street' => '', 'city' => 'Las Vegas', 'state' => 'NV', 'postal' => '',
         'facebook' => '', 'instagram' => '', 'google_profile' => '', 'logo' => '', 'favicon' => '',
         'site_url' => '', 'title_suffix' => '', 'default_desc' => 'Electrician in {city}, {state}. Outlets, panels, lighting, ceiling fans, EV chargers and more.', 'default_og' => 'img/hero-home-dusk.jpg', 'licence' => 'Licence details to be confirmed by the owner',
         'ga4' => '', 'gtm' => '', 'fb_pixel' => '', 'consent_required' => '0',
         'gsc_verify' => '', 'bing_verify' => '', 'discourage' => '0', 'robots_extra' => '',
-        'areas' => "Dallas\nPlano\nIrving\nGarland\nFrisco\nRichardson\nCarrollton\nMesquite",
-        'tz' => 'America/Chicago',
+        'areas' => "Las Vegas\nHenderson\nNorth Las Vegas\nSummerlin\nSpring Valley\nParadise\nEnterprise\nBoulder City",
+        'tz' => 'America/Los_Angeles',
     ];
 }
 function c(string $k): string {

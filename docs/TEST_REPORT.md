@@ -1,12 +1,14 @@
 # Test report, additions and what was not verified
 
+City: Las Vegas, NV (the city, state and area list are Settings values, so this was a data change, not a code change). Starter areas: Las Vegas, Henderson, North Las Vegas, Summerlin, Spring Valley, Paradise, Enterprise, Boulder City. Phone is a fictional 702 555 number. Time zone America/Los_Angeles.
+
 Run on the local site (PHP 8.2 built-in server, port 8101, Windows). Final run after the last code change to the public site: round trip **62 of 62**, security and quality **31 of 31**. Scripts: `tests/cms_test.php`, `tests/quality_test.php`, `tests/responsive_audit.js` (pasted into the browser console or fetched and evaluated on each page) and `tests/baseline/baseline.php` + `after.php`.
 
 The tests need a signed in admin. A temporary account was created for the run, its password was random and never written down, and the account was deleted when the run ended. The `users` table is empty in the delivered database.
 
 ## 1. Round trip tests (dashboard change, then the public HTML source)
 
-The same 18 numbered checks as the plumbing site, adapted to the electrical content (brand "Zeta Wiring" and city "Austin" are used for the Settings test, then undone).
+The same 18 numbered checks as the plumbing site, adapted to the electrical content (brand "Zeta Wiring" and city "Reno" are used for the Settings test, then undone).
 
 | # | Change | Result |
 |---|---|---|
@@ -37,29 +39,20 @@ Business pack: new service page (Service schema, breadcrumb, home list, quote fo
 
 Signed out access, login (same message for wrong user and wrong password, lockout after 5 tries, expiry, logout), CSRF on every admin POST, SQL injection and XSS payloads, upload attacks, direct access to database and code folders, JSON-LD validity (business type is `Electrician`), no broken links or images, alt on every image, one H1 per page, admin sweep for PHP warnings and dashes, placeholder service pages 404 and absent from the sitemap, SEO tags in the server HTML. All pass.
 
-## 3. Baseline crawl before and after
+## 3. Baseline crawl before and after (re-recorded after the move to Las Vegas)
 
-`tests/baseline/baseline.json` was recorded after the first working build and before the CMS tests. `after.json` was recorded after all CMS and quality tests (which edit and then undo content). Differences, all expected:
-
-* Home H1: the stray `*` after "properly" was fixed (the heading parser did not close an emphasised word that is followed by a full stop). This was found by the baseline, not hidden.
-* Home, Services and Contact: 2 fewer words each (a footer line "Prefer to talk? (phone)" became "Call (phone)").
-
-Status codes, titles, descriptions, canonicals, robots, schema, image counts and alt counts did not change, so the CMS tests left no residue.
+`tests/baseline/baseline.json` was recorded before the CMS and quality tests and `after.json` after them (they edit and then undo content). The two files are identical: status codes, titles, descriptions, H1s, canonicals, robots, schema, image counts, alt counts and word counts all match, so the tests left no residue. (An earlier run found and fixed a stray `*` in the home H1; that fix is in this build.)
 
 ## 4. Responsive checks (built-in browser, emulated widths)
 
-Method: `tests/responsive_audit.js` measures sideways scroll, elements beyond the viewport, clipped text, labels that wrap inside buttons and pills, tap targets under 44 px, unequal left and right gutters and the number of service columns.
+Method: `tests/responsive_audit.js` measures sideways scroll, elements beyond the viewport, clipped text, labels that wrap inside buttons and pills, tap targets under 44 px, unequal left and right gutters and the number of service columns. Run on the Las Vegas build, after all fixes.
 
 | Width | Pages | Result |
 |---|---|---|
-| 320 | Home, Services, About, Contact, Thank you, 404 | No issues after fixes (Home re-run after the last fix) |
-| 375 | the same six | No issues, one service column |
-| 768 | the same six | No issues, two service columns |
-| 1024 | the same six | No issues, three service columns |
-| 1536 | the same six | No issues, four service columns on Home |
-| 414, 600, 820, 1280, 1920 | Home | 414 and 1280 clean. At 600, 820 and 1920 the only flag was the area pills ("wrapped" on city and state); that turned out to be a false positive in the audit (it compared text tops, and the state label is smaller than the city). The audit now compares vertical centres. The same pills pass at 320, 1024 and 1536 after that change. **600, 820 and 1920 were not re-run after the audit change.** |
+| 320, 375, 768, 1024, 1536 | Home, Services, About, Contact, Thank you, 404 | No issues on any page. Service columns: 1, 1, 2, 3, 4 on Home |
+| 414, 600, 820, 1280, 1920 | Home | No issues |
 
-Fixes made during the audit: FAQ rows clipped their own marker bar at 375 (overflow removed), area pills lost their text line box (padding added to the label), and the hero circuit line sat on top of the sub heading on Services (moved down).
+Fixes made during the audit: FAQ rows clipped their own marker bar at 375, area pills lost their text line box, the hero circuit line sat on top of the sub heading on Services, and a false positive in the audit's "wrapped" check (it compared text tops instead of vertical centres, so a small state label next to a big city name looked like a wrapped line) was corrected.
 
 The mobile menu (six sliding bands, each link with a switch that flips on) was opened at 375 and shows all links, Call and Request a quote.
 

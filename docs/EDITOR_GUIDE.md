@@ -55,8 +55,8 @@ The site is not tied to one city. Text uses four tokens: `{city}`, `{state}`, `{
 ## What you must confirm before launch (placeholders in the starter copy)
 
 * The brand name "Amberline Electric" is a placeholder. Check it is not in use by a real business, then change it in Settings.
-* The phone `(214) 555-0178`, `hello@example.com` and the opening hours are placeholders.
-* Dallas and the eight starter areas are placeholders. Only list areas you really serve.
+* The phone `(702) 555-0178`, `hello@example.com` and the opening hours are placeholders.
+* Las Vegas and the eight starter areas are placeholders. Only list areas you really serve.
 * No licence numbers, insurance, years in business, review scores, response times, "24/7" or prices are stated anywhere, because none were given. Add them only when they are true and you can prove them. The pricing section explains how a job is priced in general terms; check it matches how you really quote.
 * Electrical work is described as needing a properly licensed electrician, with permits and inspections following local rules. Settings has a Licence line (shown in the footer) and the home page has a licensing strip with an `[Owner to confirm: ...]` placeholder. Replace both with your real licence type and number, and how permits are handled, only when they are true.
 * The "While you wait" safety tips on the home page are general advice (do not touch damaged parts, keep water away from power, leave and call 911 if there is smoke or a burning smell). They do not tell anyone how to do electrical work. Check you are happy with the wording.

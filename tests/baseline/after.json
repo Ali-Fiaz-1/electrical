@@ -1,34 +1,34 @@
 {
     "\/index.php": {
         "status": 200,
-        "title": "Electrician in Dallas, TX | Amberline Electric",
-        "description": "Need an electrician in Dallas, TX? Outlets, panels, lighting, ceiling fans and EV chargers. Request a quote and tell us what is going on.",
-        "h1": "Lights on across Dallas. Electrical work done properly.",
+        "title": "Electrician in Las Vegas, NV | Amberline Electric",
+        "description": "Need an electrician in Las Vegas, NV? Outlets, panels, lighting, ceiling fans and EV chargers. Request a quote and tell us what is going on.",
+        "h1": "Lights on across Las Vegas. Electrical work done properly.",
         "canonical": "http:\/\/127.0.0.1:8101\/",
         "robots": "index, follow",
         "og": 7,
         "schema": "Electrician",
         "images": 26,
         "img_missing_alt": 0,
-        "words": 1604
+        "words": 1637
     },
     "\/services.php": {
         "status": 200,
-        "title": "Electrical Services in Dallas, TX | Amberline Electric",
-        "description": "Outlet and switch repair, panel upgrades, lighting, ceiling fans, EV chargers and more across Dallas, TX and nearby areas.",
-        "h1": "Electrical services in Dallas and nearby.",
+        "title": "Electrical Services in Las Vegas, NV | Amberline Electric",
+        "description": "Outlet and switch repair, panel upgrades, lighting, ceiling fans, EV chargers and more across Las Vegas, NV and nearby areas.",
+        "h1": "Electrical services in Las Vegas and nearby.",
         "canonical": "http:\/\/127.0.0.1:8101\/services.php",
         "robots": "index, follow",
         "og": 7,
         "schema": "Electrician",
         "images": 15,
         "img_missing_alt": 0,
-        "words": 789
+        "words": 801
     },
     "\/about.php": {
         "status": 200,
-        "title": "About | Amberline Electric, Electrician in Dallas, TX",
-        "description": "Meet the local electrical team behind Amberline Electric. Plain explanations, tidy work and straight answers for Dallas homes.",
+        "title": "About | Amberline Electric, Electrician in Las Vegas, NV",
+        "description": "Meet the local electrical team behind Amberline Electric. Plain explanations, tidy work and straight answers for Las Vegas homes.",
         "h1": "Local electricians who explain the problem before they fix it.",
         "canonical": "http:\/\/127.0.0.1:8101\/about.php",
         "robots": "index, follow",
@@ -36,12 +36,12 @@
         "schema": "Electrician",
         "images": 6,
         "img_missing_alt": 0,
-        "words": 315
+        "words": 325
     },
     "\/contact.php": {
         "status": 200,
-        "title": "Contact | Amberline Electric, Electrician in Dallas, TX",
-        "description": "Request an electrical quote in Dallas, TX and nearby. Call or send a few details and we will get back to you.",
+        "title": "Contact | Amberline Electric, Electrician in Las Vegas, NV",
+        "description": "Request an electrical quote in Las Vegas, NV and nearby. Call or send a few details and we will get back to you.",
         "h1": "Tell us what is flickering, dead or not working.",
         "canonical": "http:\/\/127.0.0.1:8101\/contact.php",
         "robots": "index, follow",
@@ -49,7 +49,7 @@
         "schema": "Electrician",
         "images": 3,
         "img_missing_alt": 0,
-        "words": 529
+        "words": 550
     },
     "\/thanks.php": {
         "status": 200,
@@ -62,7 +62,7 @@
         "schema": "Electrician",
         "images": 1,
         "img_missing_alt": 0,
-        "words": 116
+        "words": 124
     },
     "\/robots.txt": {
         "status": 200

@@ -5,7 +5,7 @@ if (PHP_SAPI !== 'cli') exit;
 $BASE = rtrim($argv[1] ?? 'http://127.0.0.1:8101', '/');
 $USER = getenv('CMS_USER'); $PASS = getenv('CMS_PASS');
 $jar = str_replace('\\', '/', sys_get_temp_dir()) . '/cms_jar_' . getmypid() . '.txt'; @unlink($jar);
-date_default_timezone_set('America/Chicago');
+date_default_timezone_set('America/Los_Angeles');
 $results = []; $created = []; $COOKIE = '';
 function txt(string $h): string { return trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(preg_replace('#<(script|style)\b.*?</\1>#is', '', $h))))); }
 
@@ -166,17 +166,17 @@ t('10b undo settings', has(pub('/index.php')['body'], $oldPhone));
 
 // 10c. brand, city, state, areas, social links: the whole public site must follow, no old value left behind
 $oldBrand = c_get($sfields, 'brand'); $oldCity = c_get($sfields, 'city'); $oldAreas = c_get($sfields, 'areas');
-http('POST', '/admin/settings.php', enc(mod($sfields, ['brand' => 'Zeta Wiring', 'city' => 'Austin', 'state' => 'TX', 'areas' => "Austin\nRound Rock\nCedar Park", 'email' => 'hello@zeta.test', 'whatsapp' => '+1 214 555 0100', 'facebook' => 'https://www.facebook.com/zetatest'])));
+http('POST', '/admin/settings.php', enc(mod($sfields, ['brand' => 'Zeta Wiring', 'city' => 'Reno', 'state' => 'NV', 'areas' => "Reno\nSparks\nCarson City", 'email' => 'hello@zeta.test', 'whatsapp' => '+1 775 555 0100', 'facebook' => 'https://www.facebook.com/zetatest'])));
 $okBrand = true; $leaks = [];
 foreach (['/index.php', '/services.php', '/about.php', '/contact.php', '/thanks.php', '/no-such-page-zz/'] as $pg) {
     $p = pub($pg)['body'];
-    if (!has($p, 'Zeta Wiring') || !has($p, 'Austin')) { $okBrand = false; $leaks[] = "$pg missing new"; }
-    foreach ([$oldBrand, $oldCity, 'Plano', 'Frisco', 'Mesquite'] as $old) if ($old !== '' && has($p, $old)) { $okBrand = false; $leaks[] = "$pg still has $old"; }
+    if (!has($p, 'Zeta Wiring') || !has($p, 'Reno')) { $okBrand = false; $leaks[] = "$pg missing new"; }
+    foreach ([$oldBrand, $oldCity, 'Henderson', 'Summerlin', 'Paradise'] as $old) if ($old !== '' && has($p, $old)) { $okBrand = false; $leaks[] = "$pg still has $old"; }
 }
 $hp = pub('/index.php')['body'];
 t('10c brand and city change reaches every public page, nothing old left', $okBrand, implode('; ', $leaks));
-t('10d SEO title pattern follows brand and city', has($hp, '<title>Electrician in Austin, TX | Zeta Wiring</title>'));
-t('10e schema, areas count, WhatsApp and Facebook links follow Settings', has($hp, '"name":"Zeta Wiring"') && has($hp, '"addressLocality":"Austin"') && has($hp, 'https://wa.me/12145550100') && has($hp, 'https://www.facebook.com/zetatest') && has($hp, 'data-count="3"'));
+t('10d SEO title pattern follows brand and city', has($hp, '<title>Electrician in Reno, NV | Zeta Wiring</title>'));
+t('10e schema, areas count, WhatsApp and Facebook links follow Settings', has($hp, '"name":"Zeta Wiring"') && has($hp, '"addressLocality":"Reno"') && has($hp, 'https://wa.me/17755550100') && has($hp, 'https://www.facebook.com/zetatest') && has($hp, 'data-count="3"'));
 http('POST', '/admin/settings.php', enc($sfields));
 $hp = pub('/index.php')['body'];
 t('10f undo brand and city', has($hp, $oldBrand) && has($hp, $oldCity) && !has($hp, 'Zeta Wiring') && !has($hp, 'wa.me'));
@@ -247,7 +247,7 @@ edit($about, ['custom_jsonld' => '']);
 
 // business pack
 echo "--- BUSINESS PACK ---\n";
-$res = edit(0, ['title' => 'ZZ Test Service', 'h1' => 'ZZ Test Service Dallas', 'summary' => 'Short summary here.', 'seo_title' => 'ZZ Test Service in Dallas', 'seo_desc' => 'Description of the test service page that is long enough to pass every check in the suite.', 'sec[body][d][html]' => '<p>Service body.</p>'], 'publish', 'page_edit.php?new=service');
+$res = edit(0, ['title' => 'ZZ Test Service', 'h1' => 'ZZ Test Service Las Vegas', 'summary' => 'Short summary here.', 'seo_title' => 'ZZ Test Service in Las Vegas', 'seo_desc' => 'Description of the test service page that is long enough to pass every check in the suite.', 'sec[body][d][html]' => '<p>Service body.</p>'], 'publish', 'page_edit.php?new=service');
 $sv = db_q("SELECT * FROM pages WHERE title='ZZ Test Service'")[0] ?? null; $created[] = $sv['id'] ?? 0;
 $x = pub('/services/zz-test-service/');
 t('B1 new service page is live with Service schema and breadcrumb', $sv && $x['code'] === 200 && has($x['body'], '"@type":"Service"') && has($x['body'], '"BreadcrumbList"'), 'code ' . $x['code']);
@@ -257,7 +257,7 @@ $ar = db_q("SELECT * FROM pages WHERE title='ZZ Test Area'")[0] ?? null; $create
 t('B3 new area page starts as hidden placeholder, noindex', $ar && $ar['status'] === 'draft' && $ar['placeholder'] == 1 && $ar['robots_index'] == 0 && pub('/areas/zz-test-area/')['code'] === 404);
 // project
 $m3 = db_q("SELECT * FROM media WHERE alt!='' LIMIT 1")[0]; $c = csrf_from(adm('projects.php')['body']);
-http('POST', '/admin/projects.php', http_build_query(['csrf' => $c, 'do' => 'save', 'pid' => 0, 'title' => 'ZZ Project', 'image' => $m3['path'], 'service_id' => 0, 'area' => 'Plano', 'sort' => 99, 'col' => 0, 'visible' => 1]));
+http('POST', '/admin/projects.php', http_build_query(['csrf' => $c, 'do' => 'save', 'pid' => 0, 'title' => 'ZZ Project', 'image' => $m3['path'], 'service_id' => 0, 'area' => 'Henderson', 'sort' => 99, 'col' => 0, 'visible' => 1]));
 t('B4 project saved and gallery uses it', (bool)db_q("SELECT 1 FROM projects WHERE title='ZZ Project'"));
 db_q("DELETE FROM projects WHERE title='ZZ Project'");
 // lead

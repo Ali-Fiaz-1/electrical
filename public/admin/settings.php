@@ -1,12 +1,12 @@
 <?php require __DIR__ . '/_a.php';
 $fields = [
- 'Business' => [['brand', 'Business name'], ['phone', 'Phone (as shown to visitors)'], ['phone_raw', 'Phone for the call link, e.g. +12145550178'], ['whatsapp', 'WhatsApp number (optional)'], ['email', 'Public email'], ['notify_email', 'Email that receives new enquiries'], ['hours', 'Opening hours (as shown to visitors)'], ['hours_schema', 'Opening hours for Google, one per line, e.g. Mo-Fr 08:00-17:00'], ['licence', 'Licence line shown in the footer (add your real licence type and number)']],
+ 'Business' => [['brand', 'Business name'], ['phone', 'Phone (as shown to visitors)'], ['phone_raw', 'Phone for the call link, e.g. +17025550178'], ['whatsapp', 'WhatsApp number (optional)'], ['email', 'Public email'], ['notify_email', 'Email that receives new enquiries'], ['hours', 'Opening hours (as shown to visitors)'], ['hours_schema', 'Opening hours for Google, one per line, e.g. Mo-Fr 08:00-17:00'], ['licence', 'Licence line shown in the footer (add your real licence type and number)']],
  'Address' => [['street', 'Street address (leave empty to hide it)'], ['city', 'City'], ['state', 'State'], ['postal', 'Postal code']],
  'Areas served' => [['areas', 'One city per line. These appear in the form, footer and schema.']],
  'Social and profiles' => [['facebook', 'Facebook address'], ['instagram', 'Instagram address'], ['google_profile', 'Google Business Profile address']],
  'Brand files' => [['logo', 'Logo (path from Media)'], ['favicon', 'Favicon (path from Media)']],
  'Tracking' => [['ga4', 'GA4 measurement ID (G-XXXX)'], ['gtm', 'Google Tag Manager ID (GTM-XXXX)'], ['fb_pixel', 'Facebook pixel ID (numbers)']],
- 'Time' => [['tz', 'Time zone, e.g. America/Chicago']],
+ 'Time' => [['tz', 'Time zone, e.g. America/Los_Angeles']],
 ];
 $longs = ['areas', 'hours_schema'];
 if (a_post()) {

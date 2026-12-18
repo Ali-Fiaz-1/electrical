@@ -137,7 +137,7 @@ function nm(string $t, string $k): string { return "sec[$t][d][$k]"; }
 <label class="f">SEO title <span class="cnt" data-for="seo_title" data-max="60"></span><input type="text" name="seo_title" id="seo_title" value="<?= e($row['seo_title']) ?>"></label>
 <label class="f">Meta description <span class="cnt" data-for="seo_desc" data-max="160"></span><textarea name="seo_desc" id="seo_desc" rows="3"><?= e($row['seo_desc']) ?></textarea></label>
 <div class="serp" aria-label="Google preview"><div class="u" id="sU"></div><div class="t" id="sT"></div><div class="d" id="sD"></div></div>
-<label class="f mt">Focus keyword <small>The main phrase this page should rank for, e.g. "electrician Dallas".</small><input type="text" name="focus_kw" id="focus_kw" value="<?= e($row['focus_kw']) ?>"></label>
+<label class="f mt">Focus keyword <small>The main phrase this page should rank for, e.g. "electrician Las Vegas".</small><input type="text" name="focus_kw" id="focus_kw" value="<?= e($row['focus_kw']) ?>"></label>
 <ul id="kwchk" class="sm" style="margin:0 0 14px 18px"></ul>
 <label class="f">Canonical address <small>Leave empty to use the page's own address. Full URL only.</small><input type="url" name="canonical" value="<?= e($row['canonical']) ?>" placeholder="https://"></label>
 <div class="grid g2"><label class="f" style="font-weight:400"><input type="checkbox" name="robots_index" value="1" <?= $row['robots_index'] ? 'checked' : '' ?>> Allow search engines to index this page</label>

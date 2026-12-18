@@ -1,4 +1,4 @@
-# Amberline Electric (placeholder brand), Dallas, TX
+# Amberline Electric (placeholder brand), Las Vegas, NV
 PHP 8 + SQLite, Tailwind (CDN), GSAP, ScrollTrigger and Lenis. No build step. Includes a single-admin SEO CMS at `/admin/`.
 
 The brand, city, state, phone, areas and licence line are all Settings values. Nothing about the city is hard coded. The brand name is a placeholder and must be replaced before launch.
